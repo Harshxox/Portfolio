@@ -45,7 +45,7 @@ nav a[aria-current]:after{content:'';position:absolute;bottom:1px;left:0;right:0
 .blue:hover{background:#103bcf}
 .btn:hover .ic,.textlink:hover .ic,.row:hover .ic,.project a:hover .ic{transform:translate(2px,-2px)}
 .blue:hover .ic{transform:translateY(2px)}
-/* The portrait is clipped in SVG, keeping the photo separate from the orbital artwork. */
+/* Profile */
 .hero{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:2.2%;padding-block:clamp(55px,5.1vw,88px) clamp(60px,5.3vw,90px);border-bottom:1px solid var(--line)}
 .hello{position:relative;z-index:1}
 .status{font-size:14px;line-height:1.4;gap:11px;font-weight:500}
@@ -58,15 +58,6 @@ h1{font-size:clamp(70px,min(8.35vw,116px),116px);line-height:.94;font-weight:650
 .social a{font-size:18px;display:flex;padding:3px 0}
 .location{border-left:1px solid var(--line);padding-left:21px;gap:7px;color:var(--copy);font-size:14px}
 .location .ic{width:16px}
-.portrait{width:100%;max-width:555px;justify-self:end}
-.portrait svg{display:block;overflow:visible;width:100%}
-.photo{filter:grayscale(1) contrast(1.08)}
-.orbit{fill:none;stroke:var(--ink);stroke-width:1.35}
-.star,.planet{color:var(--blue);fill:var(--blue)}
-.star{transform-box:fill-box;transform-origin:center;animation:spin 35s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.plot{color:var(--ink);opacity:.25}
-.code{color:var(--ink)}
 /* Projects */
 .band{background:var(--wash)}
 .block{padding-block:clamp(66px,7vw,104px)}
@@ -213,7 +204,7 @@ dialog::backdrop{background:#0b112278;backdrop-filter:blur(5px)}
  h1{font-size:clamp(56px,16.3vw,91px);margin:20px 0;letter-spacing:-.058em}
  .status{font-size:13px}
  .hello p{font-size:clamp(16px,4.35vw,19px);line-height:1.48}
- .portrait{justify-self:center;width:min(94%,380px)}
+
  .actions{margin-top:24px}.social{margin-top:24px;gap:18px}
  .location{padding-left:17px;font-size:13px}
  .social a{font-size:17px}
@@ -254,4 +245,115 @@ dialog::backdrop{background:#0b112278;backdrop-filter:blur(5px)}
 }
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/* Interactive studio */
+[hidden]{display:none!important}
+.sr{clip-path:inset(50%);width:1px;height:1px;position:absolute;overflow:hidden;white-space:nowrap}
+:root{--paper:#f9faff;--ink:#11162b;--line:#dfe3ef;--wash:#f0f3fc;--copy:#454f64;--blue:#274eff}
+:root[data-theme=dark]{--paper:#0a1020;--ink:#f3f5ff;--wash:#101931;--line:#25324b;--blue:#92afff;--copy:#bcc8df}
+header{background:color-mix(in srgb,var(--paper) 90%,transparent)}
+.hero{position:relative;isolation:isolate;grid-template-columns:1fr 1.04fr;gap:1%;padding-block:clamp(38px,4vw,68px) clamp(40px,4vw,66px)}
+.hero:before{content:"";position:absolute;inset:0 -6% 0 auto;width:70%;background-image:radial-gradient(#6686f258 .9px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at 62% 52%,black 3%,transparent 72%);z-index:-1}
+.hero h1{letter-spacing:-.064em;font-weight:670;margin-top:21px}
+.hero h1 span{background:linear-gradient(107deg,#183ee7 2%,#315fff 49%,#517eff 96%);background-clip:text;color:transparent}
+[data-theme=dark] .hero h1 span{background-image:linear-gradient(120deg,#95c5ff,#6282ff)}
+@media(forced-colors:active){.hero h1 span{background:none;color:CanvasText}}
+.status{gap:12px}
+.status a{position:relative;display:block;border-radius:50%;padding:2px;border:1px solid var(--line)}
+.status img{border-radius:50%;width:38px;height:38px;object-fit:cover}
+.status i{position:absolute;bottom:1px;right:0;width:10px;height:10px;background:#17b968;box-shadow:0 0 0 2px var(--paper)}
+.status a:hover{transform:scale(1.08)}
+.actions .blue{box-shadow:0 9px 22px -10px #2349ea9e,inset 0 1px 1px #fff4}
+.studio{position:relative;width:104%;justify-self:center;align-self:center;user-select:none;isolation:isolate}
+.stage{aspect-ratio:1080/954;position:relative;isolation:isolate}
+.aura,.ground,.poster,#model{position:absolute;pointer-events:none}
+.aura{z-index:-1;inset:-4% -2% 0;border-radius:45%;background:radial-gradient(ellipse at 52% 50%,#9accff85 0%,#c7d7ff80 38%,#9d9bff14 56%,transparent 72%)}
+[data-theme=dark] .aura{background:radial-gradient(ellipse at 48% 48%,#2066ee99,#223ee641 40%,transparent 71%)}
+.ground{width:58%;height:11%;bottom:4.1%;left:21%;border-radius:50%;background:radial-gradient(ellipse,#16275646,transparent 68%);filter:blur(4px);transform:scale(var(--spread,1))}
+[data-theme=dark] .ground{background:radial-gradient(ellipse,#4773ff73,transparent 66%)}
+.poster,#model{inset:0;width:100%;height:100%;display:block}
+#model{pointer-events:auto;touch-action:pan-y pinch-zoom;cursor:grab;outline:none;border-radius:24px;opacity:0}
+#model:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+#model:active{cursor:grabbing}
+.studio.rendered #model{opacity:1}
+.studio.rendered .poster{visibility:hidden}
+.hint{position:absolute;right:3%;bottom:7.2%;font:480 11.5px Geist,Arial,sans-serif;display:flex;align-items:center;gap:5px;color:var(--muted);pointer-events:none;transition:opacity .22s,transform .22s}
+.hint .ic{width:16px;height:16px}
+.studio.turned .hint,.studio.dragging .hint,.studio.no-spin .hint{opacity:0;transform:translateY(3px)}
+.reset-view{position:absolute;right:4%;bottom:5.7%;background:var(--paper);border:1px solid var(--line);box-shadow:0 3px 14px #1534760b}
+.model-controls,.models,.scene-info{display:flex;justify-content:center;align-items:center}
+.model-controls{position:relative;gap:10px;margin-top:-1.5%}
+.models,.motion{background:color-mix(in srgb,var(--paper) 80%,white 20%);border:1px solid var(--line);border-radius:99px;box-shadow:0 4px 15px #273e8808}
+[data-theme=dark] .models,[data-theme=dark] .motion{background:var(--wash)}
+.models{padding:4px;gap:2px}
+.models button{line-height:1.2;font-size:13px;font-weight:550;padding:10px 17px;border-radius:99px;color:var(--copy)}
+.models button:hover{color:var(--blue)}
+.models button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.motion{width:45px;height:45px;font-size:15px}
+.motion:hover,.reset-view:hover{background:var(--wash);color:var(--blue)}
+.motion .play,html[data-still] .motion .pause{display:none}
+html[data-still] .motion .play{display:block}
+.scene-info{position:absolute;top:calc(100% + 7px);left:0;right:0;color:var(--blue)}
+.scene-info a{font-size:14px}
+.scene-info a:hover{text-decoration:underline;text-underline-offset:3px}
+.art{transition:transform .26s cubic-bezier(.2,.7,.3,1),box-shadow .26s;transform:perspective(800px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
+.art:after{position:absolute;inset:0;content:"";pointer-events:none;background:radial-gradient(ellipse at var(--sx,50%) var(--sy,15%),#fff5,transparent 58%);opacity:0;transition:opacity .3s}
+@media(hover:hover) and (pointer:fine){
+  .project a:hover .art{box-shadow:0 20px 34px -22px #0b1a5150}
+  .project a:hover .art:after{opacity:1}
+  .project a:hover .ergo img:first-child{transform:translate3d(-1%,0,0) scale(1.04)}
+  .project a:hover .ergo img+img{transform:translate3d(-6%,-3%,0) scale(1.085)}
+}
+@media(prefers-reduced-motion:no-preference){
+  html:not([data-still]) .modal{animation:open-project .28s cubic-bezier(.22,.78,.26,1) both}
+}
+@keyframes open-project{from{opacity:0;transform:perspective(1000px) translateY(14px) rotateX(-3deg)}to{opacity:1;transform:none}}
+html[data-still],html[data-still] *{scroll-behavior:auto!important;transition:none!important;animation:none!important}
+html[data-still] .art,html[data-still] .btn:hover{transform:none}
+@media(max-width:1060px){
+ .hero{grid-template-columns:1fr 1fr}
+ .models button{font-size:12px;padding:10px 14px}
+ .hint{right:0;bottom:5%}
+ .studio{width:102%}
+}
+@media(max-width:840px){
+ .hint{font-size:10px;bottom:4.2%}.models button{padding-inline:12px}
+ .model-controls{margin-top:1.5%}.motion{width:42px;height:42px}
+}
+@media(max-width:720px){
+ .hero{display:flex;flex-direction:column;align-items:stretch;gap:0;padding-block:30px 39px}
+ .hello{display:contents}
+ .hero .status{font-size:13px;gap:10px}
+ .status img{width:30px;height:30px}
+ .status i{width:8px;height:8px}
+ .hero h1{margin:16px 0 18px -.045em}
+ .hero .social{order:3;margin:31px auto 0}
+ .studio{order:2;width:min(106%,445px);margin:22px -3% 0}
+ .hero:before{width:106%;top:40%;bottom:5%;right:-3%}
+ .hero p{text-wrap:pretty;max-width:30em}
+ .hero .actions{margin-top:20px}
+ .hint{right:3%;bottom:3%}
+ .scene-info a{font-size:13px}
+ .hero:has(.scene-info a:not([hidden])) .social{margin-top:48px}
+ .models button{font-size:13px;padding:10px 14px}
+ .model-controls{gap:7px}
+ .reset-view{bottom:2%;right:4%;width:36px;height:36px}
+ .studio .motion{width:45px;height:45px}
+}
+@media(max-width:365px){
+ .models button{font-size:12px;padding-inline:10px}
+ .hero .social{gap:13px}
+}
+@media(prefers-reduced-motion:reduce){.art,.btn:hover{transform:none}}
+
+/* Keep the scene and its controls visible when navigating from a case study. */
+.studio{scroll-margin-block:20px}
+.studio:not([data-scene="0"]) .hint{font-size:11px}
+html[data-still] .project a:hover .ergo img:first-child,html[data-still] .project a:hover .ergo img+img{transform:none}
+html[data-still] .project a:hover .intent .terminal{transform:rotate(-4deg)}
+html[data-still] .project a:hover .agora img{transform:rotate(5deg)}
+@media(max-width:720px){
+ .hero .hello p{font-size:clamp(16px,4.12vw,18px);line-height:1.45}
+ .studio:not([data-scene="0"]) .hint{font-size:10px}
 }

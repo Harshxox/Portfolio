@@ -14,6 +14,8 @@ const links = entry => '<div class="links">'+[
   entry.link && external(entry.link,entry.label),
   entry.demo && external(entry.demo,"Watch demo"),
   entry.event && external(entry.event,"Hackathon"),
+  entry.id==='ergocare' && linkTo({id:'studio-ergocare'},"View 3D concept"),
+  entry.id==='rag' && linkTo({id:'studio-retrieval'},"View 3D illustration"),
   !entry.repo && !entry.link && external("mailto:"+mail+"?subject="+encodeURIComponent(entry.title),"Ask about this work")
 ].filter(Boolean).join('')+'</div>';
 

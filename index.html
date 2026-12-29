@@ -13,13 +13,17 @@
   <meta property="og:url" content="https://harshxox.github.io/Portfolio/">
   <meta property="og:image" content="https://harshxox.github.io/Portfolio/assets/images/photo1.jpg">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/studio/scene-0.webp">
   <link rel="preload" as="font" href="assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=20261229">
+  <link rel="stylesheet" href="style.css?v=studio2">
   <script>try { if(localStorage.getItem("hs-theme")==="dark") document.documentElement.dataset.theme="dark" } catch {}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Harshdeep Sharma","url":"https://harshxox.github.io/Portfolio/","image":"https://harshxox.github.io/Portfolio/assets/images/photo1.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"CHRIST (Deemed to be University)"},"sameAs":["https://github.com/Harshxox","https://www.linkedin.com/in/harshdeep-ai/"],"knowsAbout":["Machine learning","Computer vision","Software engineering","Embedded systems"]}</script>
   <script defer src="work.js?v=20261229"></script>
   <script defer src="notes.js?v=20261229"></script>
-  <script defer src="script.js?v=20261229"></script>
+  <script defer src="script.js?v=studio1"></script>
+  <script defer src="assets/studio/geometry.js?v=1"></script>
+  <script defer src="assets/studio/render.js?v=1"></script>
+  <script defer src="studio.js?v=2"></script>
 </head>
 <body>
 <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -51,8 +55,8 @@
 <main>
 <section class="wrap hero" id="home">
  <div class="hello">
-  <div class="status"><i></i>Open to internships</div>
-  <h1>Harshdeep<br>Sharma<span>.</span></h1>
+  <div class="status"><a href="#about" aria-label="About Harshdeep"><img alt="" width="38" height="38" src="assets/images/harshdeep.webp"><i></i></a>Open to internships</div>
+  <h1>Harshdeep<br><span>Sharma.</span></h1>
   <p>I’m an <strong>AI/ML engineer</strong> and <strong>student researcher</strong> at CHRIST University, building wearables, computer vision systems and AI agents.</p>
   <div class="actions">
     <a class="btn blue" href="#projects">View projects <svg class="ic"><use href="#i-down"/></svg></a>
@@ -65,25 +69,29 @@
     <span class="location"><svg class="ic"><use href="#i-pin"/></svg>Bengaluru, India</span>
   </div>
  </div>
- <div class="portrait">
-  <svg viewBox="0 0 560 530" role="img" aria-labelledby="portrait-title">
-   <title id="portrait-title">Portrait of Harshdeep Sharma</title>
-   <defs>
-    <clipPath id="bust"><path d="M0 384 Q26 375 41 365 Q57 358 88 351 L147 329 Q162 321 179 305 L181 281 Q167 257 163 237 Q147 244 144 193 Q141 164 147 161 L141 138 Q133 123 136 108 L132 110 L138 97 Q133 88 139 74 L143 79 Q140 68 148 60 L151 66 Q150 47 164 48 Q165 42 179 40 Q199 13 224 14 Q264 15 278 26 Q306 32 327 51 Q352 66 354 111 Q354 129 343 152 L344 167 Q356 157 351 193 Q345 247 328 239 Q322 247 314 265 L315 297 Q329 315 351 325 Q393 334 409 341 L466 362 L500 377 L500 510 H0Z"/></clipPath>
-    <clipPath id="crop"><path d="M57 0H503V294A223 223 0 0 1 57 294Z"/></clipPath>
-    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="currentColor"/></pattern>
-   </defs>
-   <g class="plot"><rect x="17" y="290" width="142" height="120" fill="url(#dots)"/><rect x="395" y="76" width="139" height="120" fill="url(#dots)"/></g>
-   <circle cx="280" cy="294" r="223" fill="#2451ff"/>
-   <ellipse cx="279" cy="296" rx="276" ry="96" transform="rotate(-24 279 296)" class="orbit"/>
-   <g clip-path="url(#crop)"><g transform="translate(30 19)" clip-path="url(#bust)">
-    <image class="photo" href="assets/images/harshdeep.webp" x="0" y="0" width="500" height="500"/>
-   </g></g>
-   <g class="star" stroke="currentColor" stroke-width="10"><path d="M98 65v75M61 103h75m-64-27 52 53m-52 0 52-53"/></g>
-   <g transform="translate(458 102) rotate(13)" class="code" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 8 0 22l15 13M48 8l15 14-15 13M38 0 25 44"/></g>
-   <circle cx="532.6" cy="210.2" r="7" class="planet"/>
-   <circle cx="45.5" cy="427" r="6" class="planet"/>
-  </svg>
+ <div class="studio" id="studio" aria-label="Interactive 3D showcase" role="group" data-scene="0">
+   <div class="stage">
+    <div class="aura" aria-hidden="true"></div>
+    <div class="ground" aria-hidden="true"></div>
+    <img class="poster" width="1080" height="954" fetchpriority="high" alt="A floating blue and white robot with an HS monogram, waving hello" src="assets/studio/scene-0.webp">
+    <canvas id="model" width="648" height="572" tabindex="0" aria-label="3D robot" aria-describedby="spin-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Enter"></canvas>
+    <span class="sr" id="spin-help">Drag horizontally or use arrow keys to rotate the model. Home resets the view. Tap the robot or press Enter to wave.</span>
+    <span class="hint" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8 2 12l4 4M18 8l4 4-4 4M2 12h20"/></svg> Drag to rotate</span>
+    <button class="reset-view icon" type="button" aria-label="Reset 3D view" title="Reset view" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
+   </div>
+   <div class="model-controls" hidden>
+    <div class="models" role="group" aria-label="Choose a 3D model">
+     <button type="button" aria-pressed="true">Robot</button>
+     <button type="button" aria-pressed="false">ErgoCare</button>
+     <button type="button" aria-pressed="false">Retrieval</button>
+    </div>
+    <button class="icon motion" type="button" aria-label="Pause animations" title="Pause animations">
+     <svg class="ic pause" viewBox="0 0 24 24"><path stroke-width="3.8" d="M8 6v12M16 6v12"/></svg>
+     <svg class="ic play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></svg>
+    </button>
+   </div>
+   <div class="scene-info"><a class="textlink" hidden><span></span><svg class="ic"><use href="#i-ne"/></svg></a></div>
+   <span class="sr" id="scene-state" aria-live="polite"></span>
  </div>
 </section>
 <section class="wrap block" id="projects">
