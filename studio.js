@@ -22,11 +22,15 @@
   const atlas=new Image();
   const faceButton=stage.querySelector('.screen-switch');
   const tv=window.visorTV?.(requestDraw);
+  const backup=stage.querySelector('.visor-backup');
+  const portraitAlt=poster.alt;
+  let firstFrame=true;
   let currentFace='';
   function syncFace(){
     const face=scene||!tv?.loaded||!renderer?'':tv.showing?'photo':tv.running?'tuning':'smile';
     if(currentFace===face)return;
     currentFace=face;
+    stage.classList.toggle('show-smile',face==='smile');
     faceButton.hidden=!face;
     if(!face)return;
     faceButton.textContent=face==='photo'?'Show robot face':face==='tuning'?'Skip intro':'Show portrait';
@@ -77,10 +81,23 @@
   function draw(now){
     raf=0;
     if(!renderer||!ready())return;
+    // Leave the CSS portrait in place while the photo decodes, or if it fails.
+    if(!scene&&!tv?.loaded)return;
+    if(!stage.classList.contains('interactive')){
+      stage.classList.add('interactive');
+      canvas.tabIndex=0;
+      canvas.removeAttribute('aria-hidden');
+    }
     const hardware=renderer.hardware;
     const interval=hardware?(fine.matches?15:31):40;
     if(!dirty&&now-last<interval){raf=requestAnimationFrame(draw);return}
-    const elapsed=last?clamp((now-last)/1000,0,.33):0;
+    let elapsed=last?clamp((now-last)/1000,0,.33):0;
+    if(firstFrame&&!scene){
+      // If loading was slow, join the fallback where it left off.
+      const intro=backup.getAnimations?.().find(a=>a.animationName==='visor-on');
+      elapsed=(intro?.currentTime||0)/1000;
+    }
+    firstFrame=false;
     const signal=scene===0&&tv?tv.advance(elapsed,paused):null;
     syncFace();
     const dt=last?clamp((now-last)*.001,0,.064):0;
@@ -110,9 +127,11 @@
       stage.classList.remove('rendered');dirty=false;return;
     }
     const start=performance.now();
-    const model=models[scene]||(models[scene]=window.studioScene(scene));
-    const meshes=model.pose(t,angle+spin,pitch,lookX,lookY,amount,scale);
-    renderer.draw(meshes,signal);
+    try{
+      const model=models[scene]||(models[scene]=window.studioScene(scene));
+      const meshes=model.pose(t,angle+spin,pitch,lookX,lookY,amount,scale);
+      renderer.draw(meshes,signal);
+    }catch{usePoster();return}
     if(!stage.classList.contains('rendered'))stage.classList.add('rendered');
     if(moving)stage.style.setProperty('--spread',(1-.095*Math.sin(1.82*t)).toFixed(3));
     // Adapt a slow device's render buffer, never the layout or text resolution.
@@ -124,6 +143,14 @@
     if(moving&&!raf)raf=requestAnimationFrame(draw);
 
   }
+  function usePoster(){
+    cancel();renderer=null;
+    stage.classList.remove('interactive','rendered','show-smile');
+    stage.classList.add('no-spin');
+    canvas.tabIndex=-1;
+    canvas.setAttribute('aria-hidden','true');
+    syncFace();
+  }
   function initialize(){
     try{
       renderer=window.studioRenderer(canvas,atlas);
@@ -131,11 +158,7 @@
       stage.classList.toggle('software',!renderer.hardware);
       stage.classList.remove('no-spin');
       resize();
-    }catch{
-      renderer=null;
-      stage.classList.add('no-spin');stage.classList.remove('rendered');
-      canvas.tabIndex=-1;
-    }
+    }catch{usePoster()}
   }
   function home(){
     angle=pitch=speed=mouseX=mouseY=lookX=lookY=0;
@@ -145,14 +168,16 @@
     stage.classList.add('turned');reset.hidden=false;
   }
   function choose(i){
+    firstFrame=false;
     if(i===0)tv?.replay(paused);
     if(scene===i){home();if(i===0&&!paused)wave=1.4;return}
     scene=i;
     poster.src='assets/studio/scene-'+i+'.webp';
-    poster.alt=names[i];
+    poster.alt=i?names[i]:portraitAlt;
     canvas.setAttribute('aria-label',names[i]+', interactive 3D model');
     syncFace();
     stage.dataset.scene=String(i);
+    if(!i&&!tv?.loaded){stage.classList.remove('rendered','interactive');canvas.tabIndex=-1;canvas.setAttribute('aria-hidden','true')}
     buttons.forEach((b,index)=>b.setAttribute('aria-pressed',String(index===scene)));
     link.hidden=!i;
     stage.querySelector('.hint').lastChild.textContent=i===0?' Drag to rotate':' Concept model';
@@ -235,12 +260,12 @@
   new MutationObserver(visibility).observe(document.getElementById('detail'),{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',visibility);
   canvas.addEventListener('webglcontextlost',e=>{
-    e.preventDefault();cancel();renderer=null;syncFace();stage.classList.remove('rendered');stage.classList.add('no-spin');
+    e.preventDefault();usePoster();
   });
   canvas.addEventListener('webglcontextrestored',initialize);
   poster.addEventListener('load',requestDraw);
   atlas.onload=initialize;
-  atlas.onerror=()=>stage.classList.add('no-spin');
+  atlas.onerror=usePoster;
   atlas.src='assets/studio/studio.webp';
   setMotion(paused);
 
