@@ -15,15 +15,16 @@
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/studio/scene-0.webp">
   <link rel="preload" as="font" href="assets/fonts/geist-latin.woff2" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=studio2">
+  <link rel="stylesheet" href="style.css?v=visor1">
   <script>try { if(localStorage.getItem("hs-theme")==="dark") document.documentElement.dataset.theme="dark" } catch {}</script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Harshdeep Sharma","url":"https://harshxox.github.io/Portfolio/","image":"https://harshxox.github.io/Portfolio/assets/images/photo1.jpg","affiliation":{"@type":"CollegeOrUniversity","name":"CHRIST (Deemed to be University)"},"sameAs":["https://github.com/Harshxox","https://www.linkedin.com/in/harshdeep-ai/"],"knowsAbout":["Machine learning","Computer vision","Software engineering","Embedded systems"]}</script>
   <script defer src="work.js?v=20261229"></script>
   <script defer src="notes.js?v=20261229"></script>
   <script defer src="script.js?v=studio1"></script>
-  <script defer src="assets/studio/geometry.js?v=1"></script>
-  <script defer src="assets/studio/render.js?v=1"></script>
-  <script defer src="studio.js?v=2"></script>
+  <script defer src="assets/studio/geometry.js?v=visor1"></script>
+  <script defer src="assets/studio/render.js?v=visor1"></script>
+  <script defer src="assets/studio/television.js?v=visor1"></script>
+  <script defer src="studio.js?v=visor1"></script>
 </head>
 <body>
 <svg width="0" height="0" class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -75,7 +76,7 @@
     <div class="ground" aria-hidden="true"></div>
     <img class="poster" width="1080" height="954" fetchpriority="high" alt="A floating blue and white robot with an HS monogram, waving hello" src="assets/studio/scene-0.webp">
     <canvas id="model" width="648" height="572" tabindex="0" aria-label="3D robot" aria-describedby="spin-help" aria-keyshortcuts="ArrowLeft ArrowRight ArrowUp ArrowDown Home Enter"></canvas>
-    <span class="sr" id="spin-help">Drag horizontally or use arrow keys to rotate the model. Home resets the view. Tap the robot or press Enter to wave.</span>
+    <span class="sr" id="spin-help">Drag horizontally or use arrow keys to rotate the model. Home resets the view. Tap the robot or press Enter to switch between Harshdeep’s portrait and the smiling face. Select Robot again to replay the TV effect.</span>
     <span class="hint" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24"><path d="M6 8 2 12l4 4M18 8l4 4-4 4M2 12h20"/></svg> Drag to rotate</span>
     <button class="reset-view icon" type="button" aria-label="Reset 3D view" title="Reset view" hidden><svg class="ic" viewBox="0 0 24 24"><path d="M3 5v6h6M3 11a9 9 0 1 1 2 7"/></svg></button>
    </div>
@@ -90,7 +91,7 @@
      <svg class="ic play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></svg>
     </button>
    </div>
-   <div class="scene-info"><a class="textlink" hidden><span></span><svg class="ic"><use href="#i-ne"/></svg></a></div>
+   <div class="scene-info"><button type="button" class="screen-switch" hidden>Show portrait</button><a class="textlink" hidden><span></span><svg class="ic"><use href="#i-ne"/></svg></a></div>
    <span class="sr" id="scene-state" aria-live="polite"></span>
  </div>
 </section>

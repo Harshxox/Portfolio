@@ -91,11 +91,11 @@
       // Face gasket, blue inset rim and curved smoked glass.
       form(head,[0,-.015,.704],[1.475,.946,.419],steel,.60,I,0,64);
       form(head,[0,-.015,.752],[1.443,.919,.424],rubber,.60,I,0,64);
-      form(head,[0,-.015,.79],[1.413,.889,.426],ink,.63,I,0,64);
+      form(head,[0,-.015,.79],[1.413,.889,.426],ink,.63,I,0,64).visor=true;
       const eyes=group(head,[0,.09,1.215]);
       for(const s of [-1,1]){
-        form(eyes,[s*.555,0,-.004],[.118,.257,.046],light,[1,.70],[0,s*.052,0],0,28);
-        for(let j=0;j<3;j++)form(head,[s*(.865+j*.065),-.23,1.188-j*.007],[.014,.044,.014],blue,.8,[0,0,-.33]);
+        form(eyes,[s*.555,0,-.004],[.118,.257,.046],light,[1,.70],[0,s*.052,0],0,28).expression=true;
+        for(let j=0;j<3;j++)form(head,[s*(.865+j*.065),-.23,1.188-j*.007],[.014,.044,.014],blue,.8,[0,0,-.33]).expression=true;
         const ear=group(head,[s*1.546,-.01,0],[0,0,-s*PI/2]);
         disc(ear,[0,0,0],.548,.102,rubber);
         disc(ear,[0,.092,0],.528,.08,steel);
@@ -107,7 +107,9 @@
       }
       const smile=[];
       for(let i=-5;i<=5;i++)smile.push([i*.045,-.338+.11*(i/5)**2,1.207]);
+      const mouth=meshes.length;
       path(head,smile,.031,light);
+      for(const piece of meshes.slice(mouth))piece.expression=true;
       const antenna=group(head,[.73,.88,-.15],[0,0,-.34]);
       disc(antenna,[0,.075,0],.163,.095,steel);
       disc(antenna,[0,.16,0],.112,.07,rubber);

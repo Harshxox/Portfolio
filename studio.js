@@ -20,6 +20,25 @@
   const captions=['','Explore ErgoCare AI','Read the retrieval study'];
   const models=[];
   const atlas=new Image();
+  const faceButton=stage.querySelector('.screen-switch');
+  const tv=window.visorTV?.(requestDraw);
+  let currentFace='';
+  function syncFace(){
+    const face=scene||!tv?.loaded||!renderer?'':tv.showing?'photo':tv.running?'tuning':'smile';
+    if(currentFace===face)return;
+    currentFace=face;
+    faceButton.hidden=!face;
+    if(!face)return;
+    faceButton.textContent=face==='photo'?'Show robot face':face==='tuning'?'Skip intro':'Show portrait';
+    canvas.setAttribute('aria-label',face==='photo'?'3D robot displaying Harshdeep Sharma’s portrait':'3D robot assistant');
+  }
+  function changeFace(){
+    if(scene!==0)return;
+    if(tv?.loaded)tv.toggle(paused);
+    if(!paused)wave=1.4;
+    requestDraw();
+  }
+  faceButton.onclick=changeFace;
   let renderer,paused=reduced.matches||!!saver,visible=false,scene=0;
   let t=.4,raf=0,last=0,previous=0,wave=0,angle=0,pitch=0,speed=0;
   let mouseX=0,mouseY=0,lookX=0,lookY=0,held=null,dirty=true,transitionStart=0;
@@ -61,9 +80,12 @@
     const hardware=renderer.hardware;
     const interval=hardware?(fine.matches?15:31):40;
     if(!dirty&&now-last<interval){raf=requestAnimationFrame(draw);return}
+    const elapsed=last?clamp((now-last)/1000,0,.33):0;
+    const signal=scene===0&&tv?tv.advance(elapsed,paused):null;
+    syncFace();
     const dt=last?clamp((now-last)*.001,0,.064):0;
     last=now;
-    const moving=!paused&&(hardware||wave>0||Math.abs(speed)>.06||transitionStart>0);
+    const moving=!paused&&(hardware||(!scene&&tv?.running)||wave>0||Math.abs(speed)>.06||transitionStart>0);
     if(moving){
       if(!held){
         angle+=speed*dt;speed*=Math.exp(-dt*5);
@@ -84,13 +106,13 @@
       if(progress===1)transitionStart=0;
     }
     // Poster rendering is sharper than redrawing at the software buffer size.
-    if(!hardware&&!moving&&!held&&!angle&&!pitch&&poster.complete&&poster.naturalWidth){
+    if(!signal&&!hardware&&!moving&&!held&&!angle&&!pitch&&poster.complete&&poster.naturalWidth){
       stage.classList.remove('rendered');dirty=false;return;
     }
     const start=performance.now();
     const model=models[scene]||(models[scene]=window.studioScene(scene));
     const meshes=model.pose(t,angle+spin,pitch,lookX,lookY,amount,scale);
-    renderer.draw(meshes);
+    renderer.draw(meshes,signal);
     if(!stage.classList.contains('rendered'))stage.classList.add('rendered');
     if(moving)stage.style.setProperty('--spread',(1-.095*Math.sin(1.82*t)).toFixed(3));
     // Adapt a slow device's render buffer, never the layout or text resolution.
@@ -123,11 +145,13 @@
     stage.classList.add('turned');reset.hidden=false;
   }
   function choose(i){
+    if(i===0)tv?.replay(paused);
     if(scene===i){home();if(i===0&&!paused)wave=1.4;return}
     scene=i;
     poster.src='assets/studio/scene-'+i+'.webp';
     poster.alt=names[i];
     canvas.setAttribute('aria-label',names[i]+', interactive 3D model');
+    syncFace();
     stage.dataset.scene=String(i);
     buttons.forEach((b,index)=>b.setAttribute('aria-pressed',String(index===scene)));
     link.hidden=!i;
@@ -163,7 +187,7 @@
   function dragEnd(e){
     if(!held||held.id!==e.pointerId)return;
     if(!held.moved&&e.type==='pointerup'){
-      if(scene===0&&!paused){speed=0;wave=1.4}
+      if(scene===0){speed=0;changeFace()}
       else{angle+=.35;turned()}
     }
     if(e.type==='pointercancel'||e.timeStamp-held.time>85||paused)speed=0;
@@ -201,7 +225,7 @@
     if(e.key==='Home')home();
     else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){angle+=e.key==='ArrowRight'?.28:-.28;turned()}
     else if(e.key==='ArrowUp'||e.key==='ArrowDown'){pitch=clamp(pitch+(e.key==='ArrowDown'?.12:-.12),-.44,.44);turned()}
-    else if(e.key==='Enter'&&!scene&&!paused)wave=1.4;
+    else if(e.key==='Enter'&&!scene)changeFace();
     else return;
     speed=0;e.preventDefault();requestDraw();
   });
@@ -211,7 +235,7 @@
   new MutationObserver(visibility).observe(document.getElementById('detail'),{attributes:true,attributeFilter:['open']});
   document.addEventListener('visibilitychange',visibility);
   canvas.addEventListener('webglcontextlost',e=>{
-    e.preventDefault();cancel();renderer=null;stage.classList.remove('rendered');stage.classList.add('no-spin');
+    e.preventDefault();cancel();renderer=null;syncFace();stage.classList.remove('rendered');stage.classList.add('no-spin');
   });
   canvas.addEventListener('webglcontextrestored',initialize);
   poster.addEventListener('load',requestDraw);

@@ -12,10 +12,11 @@ Run `python -m http.server 8000` from the repository root and open [localhost](h
 
 [Robot](https://harshxox.github.io/Portfolio/#studio-robot) · [ErgoCare concept](https://harshxox.github.io/Portfolio/#studio-ergocare) · [Retrieval illustration](https://harshxox.github.io/Portfolio/#studio-retrieval)
 
-Drag to spin the models or focus the scene and use the arrow keys. Home resets the view. Tap the robot or press Enter while it is focused to wave. The wearable and retrieval models are illustrative.
+Drag to spin the models or focus the scene and use the arrow keys. Home resets the view. The robot smiles, shows a brief burst of TV static and then displays Harshdeep’s portrait. Tap the robot or press Enter to switch faces. Select Robot again to replay the intro. Paused or reduced motion shows the portrait immediately. The wearable and retrieval models are illustrative.
 
 - `assets/studio/geometry.js` generates the three scenes from parametric surfaces, joint transforms and per-frame poses.
 - `assets/studio/render.js` uses WebGL, a shared studio lighting texture and a software depth buffer for browsers without WebGL. The scene stills serve as immediate previews.
+- `assets/studio/television.js` uses the existing headshot to create the visor texture shared by the WebGL and software renderers.
 - `studio.js` handles input, direct links, pause, reduced motion, offscreen suspension and adaptive resolution. The main site works independently of this file.
 
 ## Editing the portfolio

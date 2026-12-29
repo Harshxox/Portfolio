@@ -296,6 +296,8 @@ header{background:color-mix(in srgb,var(--paper) 90%,transparent)}
 html[data-still] .motion .play{display:block}
 .scene-info{position:absolute;top:calc(100% + 7px);left:0;right:0;color:var(--blue)}
 .scene-info a{font-size:14px}
+.screen-switch{font-size:13px;font-weight:520;color:var(--muted);padding:3px 12px}
+.screen-switch:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 .scene-info a:hover{text-decoration:underline;text-underline-offset:3px}
 .art{transition:transform .26s cubic-bezier(.2,.7,.3,1),box-shadow .26s;transform:perspective(800px) rotateX(var(--tx,0deg)) rotateY(var(--ty,0deg))}
 .art:after{position:absolute;inset:0;content:"";pointer-events:none;background:radial-gradient(ellipse at var(--sx,50%) var(--sy,15%),#fff5,transparent 58%);opacity:0;transition:opacity .3s}
@@ -328,14 +330,13 @@ html[data-still] .art,html[data-still] .btn:hover{transform:none}
  .status img{width:30px;height:30px}
  .status i{width:8px;height:8px}
  .hero h1{margin:16px 0 18px -.045em}
- .hero .social{order:3;margin:31px auto 0}
+ .hero .social{order:3;margin:48px auto 0}
  .studio{order:2;width:min(106%,445px);margin:22px -3% 0}
  .hero:before{width:106%;top:40%;bottom:5%;right:-3%}
  .hero p{text-wrap:pretty;max-width:30em}
  .hero .actions{margin-top:20px}
  .hint{right:3%;bottom:3%}
  .scene-info a{font-size:13px}
- .hero:has(.scene-info a:not([hidden])) .social{margin-top:48px}
  .models button{font-size:13px;padding:10px 14px}
  .model-controls{gap:7px}
  .reset-view{bottom:2%;right:4%;width:36px;height:36px}
