@@ -121,6 +121,11 @@ input{background:var(--paper);width:260px}
 .paper summary p{font-size:14px}
 .abstract{padding:0 4% 30px 8%}
 .abstract p{max-width:790px;line-height:1.7;font-size:17px}
+.links .watch{height:44px;gap:8px;padding-inline:18px}
+.watch[aria-expanded=true] .ic{transform:rotate(45deg)}
+.presentation{max-width:790px;margin-top:20px}
+.presentation iframe{display:block;width:100%;aspect-ratio:16/9;border:none;border-radius:14px;background:#0a1020}
+.presentation .textlink{margin-top:12px;color:var(--blue)}
 .links{gap:14px 21px;flex-wrap:wrap;margin-top:20px}
 .job{padding:28px 0;display:grid;grid-template-columns:19% 36% 1fr;column-gap:1.5%;align-items:baseline}
 .job strong{font-weight:480;display:block;margin-top:6px;font-size:15px;color:var(--copy)}

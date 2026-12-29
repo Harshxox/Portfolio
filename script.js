@@ -50,9 +50,44 @@ $('#results').addEventListener('click',e=>{
   if(e.target.id==='reset'){$('#query').value='';$('#tabs button').click();$('#query').focus()}
 });
 listProjects();
+const recording=$('#papers [data-recording]');
 $('#papers').innerHTML=papers.map((p,i)=>
   '<details class="paper" id="'+p.id+'" '+(i===0?'open':'')+'><summary><small>'+number(i)+'</small><div><span class="mono">'+p.status+'</span><h3>'+p.title+'</h3><p>'+p.meta+'</p></div>'+icon('plus')+'</summary><div class="abstract"><p>'+p.body+'</p>'+links(p)+'</div></details>'
 ).join('');
+// Keep the original Drive link usable without JS. Load the player only on request.
+if(recording){
+  const paper=document.getElementById(recording.dataset.recording);
+  const player=document.createElement('div');
+  player.id=paper.id+'-recording';
+  player.className='presentation';
+  player.hidden=true;
+  const watch=document.createElement('button');
+  watch.type='button';
+  watch.className='btn blue watch';
+  watch.setAttribute('aria-controls',player.id);
+  const preview=new URL(recording.href);
+  preview.pathname=preview.pathname.replace(/\/view$/, '/preview');
+  preview.search='';
+  recording.innerHTML='Open in Google Drive '+icon('ne');
+  function showVideo(open){
+    watch.setAttribute('aria-expanded',String(open));
+    watch.innerHTML=open?icon('plus')+'Close video':'<svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 3.5v17L20 12Z"/></svg>Watch presentation';
+    player.hidden=!open;
+    player.replaceChildren();
+    if(!open)return;
+    const video=document.createElement('iframe');
+    video.title=paper.querySelector('h3').textContent+' — conference presentation';
+    video.allowFullscreen=true;
+    video.src=preview.href;
+    player.append(video,recording);
+    player.scrollIntoView({block:'nearest'});
+  }
+  watch.onclick=()=>showVideo(player.hidden);
+  paper.addEventListener('toggle',()=>{if(!paper.open&&!player.hidden)showVideo(false)});
+  paper.querySelector('.links').prepend(watch);
+  paper.querySelector('.abstract').append(player);
+  showVideo(false);
+}
 $('#jobs').innerHTML=jobs.map(([time,org,role,desc,id])=>
   '<div class="job"><span class="mono">'+time+'</span><div><h3>'+org+'</h3><strong>'+role+'</strong></div><div><p>'+desc+'</p>'+(id?linkTo({id},id==='industry'?'Related research':'View project'):'')+'</div></div>'
 ).join('');
